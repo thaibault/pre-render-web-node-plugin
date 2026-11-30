@@ -224,6 +224,12 @@ test('render', async (): Promise<void> => {
     })).resolves.toBeUndefined()
 })
 test('renderFile', async (): Promise<void> => {
+    /**
+     * Mocks a child process event registration by calling given callback
+     * asynchronously.
+     * @param _eventName - Unused event name.
+     * @param callback - Callback to trigger.
+     */
     const closeEventHandler = ((
         _eventName: string, callback: () => void
     ) => {
