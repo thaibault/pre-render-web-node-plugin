@@ -8074,7 +8074,7 @@ __metadata:
     jsdoc: "npm:^4.0.5"
     typescript-eslint: "npm:^8.75.0"
     web-documentation: "npm:^2.0.0"
-    web-node: "npm:^1.0.645"
+    web-node: "npm:^1.0.647"
     weboptimizer: "npm:^4.0.134"
   peerDependencies:
     clientnode: "*"
@@ -9262,15 +9262,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"web-node@npm:^1.0.645":
-  version: 1.0.645
-  resolution: "web-node@npm:1.0.645"
+"web-node@npm:^1.0.647":
+  version: 1.0.647
+  resolution: "web-node@npm:1.0.647"
   peerDependencies:
     clientnode: "*"
     core-js: "*"
   bin:
     web-node: dist/main.js
-  checksum: 10c0/ac43fecf183ad6d7ab32beae7266a78913e473c1ba7262c7547395fff8f1c9dbc845e23ce0e5587b6102ca8825a6e5d3cf15e880bd444c6cb4154aadffd7d172
+  checksum: 10c0/2decdde1b520f21c62823b13aafb8187b784fe4083493263fb8ab10b210ca72db8d7ddb2892e777d8e3994c105d983bc979e9a5d096dfef626cb28678a7d1001
   languageName: node
   linkType: hard
 

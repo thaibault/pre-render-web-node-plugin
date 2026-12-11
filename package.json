@@ -69,7 +69,7 @@
     "jsdoc": "^4.0.5",
     "typescript-eslint": "^8.75.0",
     "web-documentation": "^2.0.0",
-    "web-node": "^1.0.645",
+    "web-node": "^1.0.647",
     "weboptimizer": "^4.0.134"
   },
   "peerDependencies": {

@@ -278,10 +278,14 @@ export const renderFile = (
         const childProcess: ChildProcess = spawnChildProcess(
             filePath,
             cliParameter,
+            /*
+                NOTE: Without a shell given path and parameter are passed as
+                they are (a shell would split them at spaces). The executable
+                file is run via its shebang.
+            */
             {
                 cwd: dirname(filePath),
                 env: process.env,
-                shell: true,
                 stdio: 'inherit'
             }
         )

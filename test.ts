@@ -212,6 +212,27 @@ test('getPrerendererExecuter', async (): Promise<void> => {
         configuration, [], pluginAPI
     )).resolves.toStrictEqual([])
 })
+test('renderFile with spaces in path and arguments', async (
+): Promise<void> => {
+    const directoryPath = join(fixturePath, 'with space')
+    await mkdir(directoryPath)
+    const executerPath = join(directoryPath, 'pre-render.js')
+    await writeFile(
+        executerPath,
+        `#!/usr/bin/env node
+import {writeFileSync} from 'fs'
+
+writeFileSync('arguments.json', JSON.stringify(process.argv.slice(2)))
+`
+    )
+    await chmod(executerPath, 0o755)
+
+    await expect(renderFile(executerPath, ['a b', 'c']))
+        .resolves.toBeDefined()
+    expect(JSON.parse(
+        await readFile(join(directoryPath, 'arguments.json'), 'utf8')
+    )).toStrictEqual(['a b', 'c'])
+})
 test('render', async (): Promise<void> => {
     await expect(render({
         configuration,
