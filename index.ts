@@ -86,9 +86,10 @@ export const preLoadService = async (state: ServicesState): Promise<void> => {
 export const shouldExit = async (
     {configuration, pluginAPI, plugins, services}: State
 ): Promise<void> => {
-    if (!Object.prototype.hasOwnProperty.call(
-        services.preRender, 'getPrerenderedOutputDirectories'
-    ))
+    // NOTE: The service may not have been loaded at all.
+    if (!(services.preRender as Partial<Services['preRender']> | undefined)
+        ?.getPrerenderedOutputDirectories
+    )
         return
 
     const preRenderOutputRemovingPromises: Array<Promise<void>> = []
@@ -137,6 +138,8 @@ export const getPrerenderedOutputDirectories = async (
                 (file: File): false | undefined => {
                     if (
                         file.name.startsWith('.') ||
+                        // NOTE: Dependencies never hold own output.
+                        file.name === 'node_modules' ||
                         excludePaths.some((excludePath: string): boolean =>
                             file.path.startsWith(
                                 resolve(location, excludePath)
@@ -146,12 +149,13 @@ export const getPrerenderedOutputDirectories = async (
                         return false
                 }
             ))
+                /*
+                    NOTE: Only explicitly named directories are removed, so no
+                    configured name matches no directory at all.
+                */
                 .filter((file: File): boolean => Boolean(
                     file.stats?.isDirectory() &&
-                    (
-                        directoryNames.length === 0 ||
-                        directoryNames.includes(file.name)
-                    )
+                    directoryNames.includes(file.name)
                 ))
         )
 

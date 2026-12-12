@@ -207,6 +207,46 @@ test('getPrerenderedOutputDirectories', async (): Promise<void> => {
         configuration, [], pluginAPI
     )).resolves.toStrictEqual([])
 })
+test(
+    'getPrerenderedOutputDirectories only matches configured names',
+    async (): Promise<void> => {
+        await mkdir(
+            join(fixturePath, 'node_modules', 'dependency', 'preRendered'),
+            {recursive: true}
+        )
+
+        const result = await getPrerenderedOutputDirectories(
+            extend(
+                true,
+                copy(fixtureConfiguration),
+                {preRender: {locations: {output: {directoryNames: []}}}} as
+                    unknown as RecursivePartial<Configuration>
+            ),
+            [],
+            pluginAPI
+        )
+        expect(result).toStrictEqual([])
+
+        expect((await getPrerenderedOutputDirectories(
+            fixtureConfiguration, [], pluginAPI
+        )).map(({path}) => path)).not.toContain(
+            join(fixturePath, 'node_modules', 'dependency', 'preRendered')
+        )
+
+        await rm(join(fixturePath, 'node_modules'), {recursive: true})
+    }
+)
+test('shouldExit without loaded service', async (): Promise<void> => {
+    await expect(shouldExit({
+        configuration,
+        data: undefined,
+        hook: 'shouldExit',
+        plugins: [],
+        servicePromises: {},
+        services: {} as Services,
+        pluginAPI
+    })).resolves.toBeUndefined()
+})
 test('getPrerendererExecuter', async (): Promise<void> => {
     await expect(getPrerendererExecuter(
         configuration, [], pluginAPI
